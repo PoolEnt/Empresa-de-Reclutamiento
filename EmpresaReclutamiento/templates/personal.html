@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuestro Personal</title>
+     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+     <link rel="stylesheet" href="{% static 'estilos/estilo.css' %}">
+</head>
+<body class="container mt-5">
+
+     <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo">
+                        <img src="{% static 'imagenes/logo.png' %}" alt="Logo de la Empresa">
+                    </div>
+                    <div class="company-info">
+                        <h1>Empresa de reclutamiento Pick Me</h1><br>
+                        <i class="bi bi-telephone-plus-fill"> +56 9 12345678 +56 9 87654321 </i>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="text-center">
+            <i class="bi bi-people-fill display-1"></i>
+            <h3>Personal</h3>
+        </div>
+         <div>
+            <a href="/" class="btn btn-secondary mt-5">volver</a>
+        </div>
+    </header>
+
+    {% if personal %}
+    <div class="row">
+        {% for persona in personal %}
+        <div class="col-lg-6 mb-4">
+            <div class="card card-custom h-100">
+                <div class="card-header text-white">
+                    <h4 class="mb-0">
+                        <i class="bi bi-person-badge"></i> {{ persona.nombre }}
+                    </h4>
+                    <p class="mb-0 text-light"><strong>{{ persona.cargo }}</strong></p>
+                </div>
+                <div class="card-body">
+                    <div class="person-image-container mb-3 text-center"> 
+                        <img src="{% static 'imagenes/' %}{{persona.imagen}}" 
+                            alt="Foto de {{ persona.nombre }}"
+                            class="img-fluid rounded-circle profile-pic">
+                    </div>
+                    <p class="text-white">{{ persona.descripcion }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+    <div>
+        <a href="/" class="btn btn-secondary mt-5">volver</a>
+    </div>
+</body>
+</html>
